@@ -116,6 +116,14 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 .ptab th,.ptab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 .ptab th{color:var(--mute);font-weight:600}.ptab td.r,.ptab th.r{text-align:right}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
+.nv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:20px;align-items:start}
+.nvf{display:grid;gap:12px;margin-top:10px}
+.nvf div{border-left:5px solid var(--c);padding:6px 0 6px 14px}
+.nvf b{font:700 15px "Space Grotesk",sans-serif}.nvf strong{display:block;font:700 34px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+.nvf span{font-size:13px;color:var(--mute)}
+.chart .nl{fill:none;stroke:var(--c);stroke-width:3;stroke-linejoin:round}.chart .np{fill:var(--bg);stroke:var(--c);stroke-width:2}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:8px 0 0}.lgd i{display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
+@media(max-width:900px){.nv{grid-template-columns:minmax(0,1fr)}}
 .live{margin-top:20px}
 .live .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px}
 .live .tvw{min-height:220px}
@@ -133,7 +141,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 <nav class="top" aria-label="Navigasi"><div class="wrap">
 <span class="brand">Pantau ARIM</span>
 <div class="scroll">
-<a href="#status">Status</a><a href="#saham">Saham Zetrix</a><a href="#garis-masa">Garis masa</a><a href="#berita">Berita</a><a href="#panduan">Panduan pelabur</a><a href="#soalan">Soalan lazim</a><a href="#sumber">Sumber</a>
+<a href="#status">Status</a><a href="#nav">NAV dana</a><a href="#saham">Saham Zetrix</a><a href="#garis-masa">Garis masa</a><a href="#berita">Berita</a><a href="#panduan">Panduan pelabur</a><a href="#soalan">Soalan lazim</a><a href="#sumber">Sumber</a>
 </div></div></nav>
 
 <header class="hero" id="status"><div class="wrap">
@@ -163,6 +171,25 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 <div class="fig"><b>20–25%</b><span>Penurunan NAV tiga dana selepas sukuk dinilai sifar</span></div>
 <div class="fig"><b>5%</b><span>Had tebusan setiap kitaran jika urus niaga disambung</span></div>
 </div>
+</div></section>
+
+<section class="band zone" id="nav"><div class="wrap">
+<h2>NAV dana ARIM (ARSTF, ARSIF, ARUTF)</h2>
+<p class="sub">Nilai aset bersih (NAV) seunit tiga dana yang digantung, dikemas kini setiap semakan berjadual. ARIM masih menerbitkan NAV harian walaupun urus niaga digantung.</p>
+<div class="nv">
+<div class="panel">
+<div class="lbl" id="nvDate">NAV seunit terkini</div>
+<div class="nvf" id="nvFunds"></div>
+<p class="note">Perubahan dikira berbanding NAV pertama dalam rekod di bawah. Bukan nasihat pelaburan.</p>
+</div>
+<div class="panel chart">
+<div class="lbl">Pergerakan NAV seunit (sen)</div>
+<div id="nvChart" role="img" aria-label="Carta NAV seunit ARSTF, ARSIF dan ARUTF"></div>
+<div class="lgd" id="nvLgd"></div>
+<table class="ptab"><thead><tr><th>Tarikh</th><th>Dana</th><th class="r">NAV</th><th>Sumber</th></tr></thead><tbody id="nvTab"></tbody></table>
+</div>
+</div>
+<p class="note">Sumber rasmi: <a href="https://www.arim.com.my/daily-fund-price.php">harga dana harian ARIM</a>. NAV 31 Okt diambil daripada risalah dana FSMOne; The Edge melaporkan NAV dipotong 20 hingga 25% selepas sukuk Zetrix dinilai sifar, jadi bandingkan dengan sumber asal.</p>
 </div></section>
 
 <section class="band" id="saham"><div class="wrap">
@@ -295,6 +322,7 @@ $('upd').textContent='Kemas kini terakhir: '+UPDATED;
   tv('tvMini','embed-widget-mini-symbol-overview.js',Object.assign({width:'100%',height:220,dateRange:'3M',autosize:false,trendLineColor:'#1240e0',underLineColor:'rgba(18,64,224,0.15)'},base));
 }
 const SAHAM=[{"date": "2026-02-27", "close": 0.82, "source": "StockAnalysis", "url": "https://stockanalysis.com/quote/klse/ZETRIX/history"}, {"date": "2026-08-27", "close": 0.595, "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/816099"}, {"date": "2026-08-28", "close": 0.295, "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/816099"}, {"date": "2026-09-01", "close": 0.22, "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/816535"}, {"date": "2026-09-03", "close": 0.24, "source": "NST", "url": "https://www.nst.com.my/amp/business/corporate/2026/09/1525475/zetrix-ai-shares-surge-over-20pct-second-day-rebound"}, {"date": "2026-09-04", "close": 0.255, "source": "NST", "url": "https://www.nst.com.my/amp/business/corporate/2026/09/1525475/zetrix-ai-shares-surge-over-20pct-second-day-rebound"}, {"date": "2026-09-09", "close": 0.27, "source": "BusinessToday", "url": "https://www.businesstoday.com.my/2026/09/10/stock-today-zetrix-ai-falls-1-85-after-defending-rm130-million-acquisition-valuation/"}, {"date": "2026-10-05", "close": 0.065, "source": "Malaysiakini / Bernama", "url": "https://malaysiakini.com/news/886317-zetrix-ai-submits-proposed-solution-to-govt-on-rm314m-outstanding-remittances"}, {"date": "2026-10-13", "close": 0.065, "source": "Investing.com", "url": "https://ph.investing.com/equities/my-eg-services-bhd"}, {"date": "2026-10-23", "close": 0.075, "source": "Malay Mail", "url": "https://malaymail.com/news/money/2026/10/23/zetrix-ai-redesignates-norraesah-mohamad-as-non-executive-chairman/240365"}, {"date": "2026-11-06", "close": 0.065, "mcap": "RM525.11 juta", "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/824905"}, {"date": "2026-11-11", "close": 0.055, "mcap": "RM412.59 juta", "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/825399"}, {"date": "2026-11-23", "close": 0.055, "mcap": "RM452 juta", "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/826931"}, {"date": "2026-11-27", "close": 0.05, "mcap": "RM413.6 juta", "source": "Wuchang.my", "url": "https://www.wuchang.my/en/stock/0138"}, {"date": "2026-11-30", "close": 0.05, "mcap": "RM403.9 juta", "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/827960"}, {"date": "2026-12-01", "close": 0.05, "mcap": "RM403.9 juta", "source": "Wuchang.my", "url": "https://www.wuchang.my/en/stock/0138"}, {"date": "2026-12-02", "close": 0.05, "mcap": "RM386.8 juta", "source": "Wuchang.my", "url": "https://www.wuchang.my/en/stock/0138"}, {"date": "2026-12-03", "close": 0.05, "source": "Wuchang.my", "url": "https://www.wuchang.my/en/stock/0138"}, {"date": "2026-12-04", "close": 0.05, "source": "Malay Mail", "url": "https://www.malaymail.com/news/money/2026/12/04/bursa-malaysia-ends-week-lower-tracking-regional-losses-amid-cautious-sentiment/245971"}, {"date": "2026-12-07", "close": 0.05, "mcap": "RM418.8 juta", "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/828753"}];
+const NAV=[{"date": "2026-10-31", "fund": "ARSTF", "nav": 1.0425, "source": "FSMOne (risalah dana)", "url": "https://www.fsmone.com.my/admin/buy/factsheet/factsheetMYARFSTF.pdf"}, {"date": "2026-10-31", "fund": "ARUTF", "nav": 1.0862, "source": "FSMOne (risalah dana)", "url": "https://www.fundsupermart.com.my/main/admin/buy/factsheet/factsheetMYARFUTF.pdf"}, {"date": "2026-11-10", "fund": "ARSTF", "nav": 0.6611, "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/825443"}, {"date": "2026-11-10", "fund": "ARSIF", "nav": 0.7263, "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/825443"}, {"date": "2026-11-10", "fund": "ARUTF", "nav": 0.6686, "source": "The Edge Malaysia", "url": "https://theedgemalaysia.com/node/825443"}, {"date": "2026-12-04", "fund": "ARSTF", "nav": 0.664, "source": "ARIM", "url": "https://www.arim.com.my/daily-fund-price.php"}, {"date": "2026-12-04", "fund": "ARSIF", "nav": 0.7293, "source": "ARIM", "url": "https://www.arim.com.my/daily-fund-price.php"}, {"date": "2026-12-04", "fund": "ARUTF", "nav": 0.6701, "source": "ARIM", "url": "https://www.arim.com.my/daily-fund-price.php"}, {"date": "2026-12-07", "fund": "ARSTF", "nav": 0.6644, "source": "ARIM", "url": "https://www.arim.com.my/fund/list-of-funds.php"}, {"date": "2026-12-07", "fund": "ARSIF", "nav": 0.7297, "source": "ARIM", "url": "https://www.arim.com.my/fund/list-of-funds.php"}, {"date": "2026-12-07", "fund": "ARUTF", "nav": 0.6703, "source": "ARIM", "url": "https://www.arim.com.my/fund/list-of-funds.php"}];
 {
   const S=SAHAM.slice().sort((a,b)=>a.date<b.date?-1:1);
   if(S.length){
@@ -319,6 +347,30 @@ const SAHAM=[{"date": "2026-02-27", "close": 0.82, "source": "StockAnalysis", "u
     const lab=[S[0],last].map((x,i)=>`<text x="${X(x.date)}" y="${H-10}" text-anchor="${i?'end':'start'}">${esc(fmt(x.date))}</text>`).join('');
     $('sChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}<polyline class="ln" points="${pts}"/>${dots}${lab}</svg>`;
     $('sTab').innerHTML=S.slice().reverse().slice(0,8).map(x=>{const u=typeof x.url==='string'&&x.url.startsWith('https://')?x.url:'';return `<tr><td>${esc(fmt(x.date))}</td><td class="r">${esc(sen(x.close))}</td><td>${u?`<a href="${esc(u)}">${esc(x.source)}</a>`:esc(x.source)}</td></tr>`}).join('');
+  }
+}
+
+{
+  const N=NAV.slice().sort((a,b)=>a.date<b.date?-1:1),F=['ARSTF','ARSIF','ARUTF'];
+  const C={ARSTF:'var(--co)',ARSIF:'var(--amb)',ARUTF:'light-dark(#0f7b6c,#4fd1b8)'},D={ARSTF:'',ARSIF:'7 5',ARUTF:'2 5'};
+  const sen=v=>(v*100).toFixed(2)+' sen',rm=v=>'RM'+v.toFixed(4);
+  if(N.length){
+    const by=f=>N.filter(x=>x.fund===f);
+    const lastD=N[N.length-1].date;$('nvDate').textContent='NAV seunit terkini ('+fmt(lastD)+')';
+    $('nvFunds').innerHTML=F.map(f=>{const a=by(f);if(!a.length)return '';const l=a[a.length-1],o=a[0];const pc=((l.nav-o.nav)/o.nav*100).toFixed(1);
+      return `<div style="--c:${C[f]}"><b>${f}</b><strong>${esc(rm(l.nav))}</strong><span>${esc(fmt(l.date))} · ${a.length>1?esc((pc>0?'+':'')+pc+'% sejak '+fmt(o.date)):'satu rekod sahaja'}</span></div>`}).join('');
+    const W=640,H=260,pl=44,pr=14,pt=14,pb=34;
+    const t0=new Date(N[0].date).getTime(),t1=new Date(lastD).getTime();
+    const mx=Math.ceil(Math.max(...N.map(x=>x.nav))*100/20)*20;
+    const X=d=>pl+((new Date(d).getTime()-t0)/Math.max(1,t1-t0))*(W-pl-pr);
+    const Y=v=>pt+(1-(v*100)/mx)*(H-pt-pb);
+    let g='';for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v/100);g+=`<line class="ax" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${v}</text>`;}
+    const ln=F.map(f=>{const a=by(f);if(!a.length)return '';const pts=a.map(x=>X(x.date).toFixed(1)+','+Y(x.nav).toFixed(1)).join(' ');
+      return `<g style="--c:${C[f]}"><polyline class="nl" points="${pts}" stroke-dasharray="${D[f]}"/>${a.map(x=>`<circle class="np" cx="${X(x.date).toFixed(1)}" cy="${Y(x.nav).toFixed(1)}" r="3.5"><title>${esc(f+' '+fmt(x.date)+': '+sen(x.nav))}</title></circle>`).join('')}</g>`}).join('');
+    const lab=[N[0].date,lastD].map((d,i)=>`<text x="${X(d)}" y="${H-10}" text-anchor="${i?'end':'start'}">${esc(fmt(d))}</text>`).join('');
+    $('nvChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}${ln}${lab}</svg>`;
+    $('nvLgd').innerHTML=F.map(f=>`<span style="--c:${C[f]}"><i></i>${f}</span>`).join('');
+    $('nvTab').innerHTML=N.slice().reverse().slice(0,9).map(x=>{const u=typeof x.url==='string'&&x.url.startsWith('https://')?x.url:'';return `<tr><td>${esc(fmt(x.date))}</td><td>${esc(x.fund)}</td><td class="r">${esc(rm(x.nav))}</td><td>${u?`<a href="${esc(u)}">${esc(x.source)}</a>`:esc(x.source)}</td></tr>`}).join('');
   }
 }
 
